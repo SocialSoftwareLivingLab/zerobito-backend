@@ -158,6 +158,11 @@ const permissoes = [
     nome: 'Comentar relatório de finalização',
     descricao: 'Permissão para comentar nos itens do relatório de finalização',
   },
+  {
+    codigo: PermissaoEnum.CASOS_FINALIZAR_CASO,
+    nome: 'Finalizar caso',
+    descricao: 'Permissão para registrar a finalização do caso, declarando-o encerrado',
+  },
 
 
 ];

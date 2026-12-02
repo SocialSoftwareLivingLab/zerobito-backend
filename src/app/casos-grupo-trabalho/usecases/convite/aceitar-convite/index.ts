@@ -10,6 +10,7 @@ import RegistrarMembroGrupoUseCase from '../../registrar-membro-grupo';
 import { StatusMembroGrupoTrabalhoEnum } from '@/app/casos-grupo-trabalho/enum/status-membro.enum';
 import StatusConviteGrupoTrabalhoEntity from '@/app/casos-grupo-trabalho/entities/convite/status-convite-membro.entity';
 import { UsuarioPerfilService } from '@/app/usuario-perfil/entities/usuario-perfil.service';
+import { PerfilUsuario } from '@/app/usuarios/enums/perfil-usuario.enum';
 
 export interface AceitarConviteMembroGrupoTrabalhoUsecaseRequest {
   identificadorConvite: string;
@@ -93,10 +94,10 @@ export default class AceitarConviteMembroGrupoTrabalhoUsecase {
     });
 
     // Atribuir automaticamente o perfil MEMBRO ao novo membro
-    await this.casosPermissaoService.criarPerfilUsuario(
+    await this.casosPermissaoService.criarPerfilUsuarioPorCodigo(
       novoMembro.membro.id,
-      6,
-      novoMembro.caso.id
+      PerfilUsuario.MEMBRO_CASO,
+      novoMembro.caso.id,
     );
   }
 }

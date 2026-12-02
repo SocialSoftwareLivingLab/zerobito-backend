@@ -7,6 +7,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import RegistrarMembroGrupoUseCase from '../usecases/registrar-membro-grupo';
 import { StatusMembroGrupoTrabalhoEnum } from '../enum/status-membro.enum';
 import { UsuarioPerfilService } from '@/app/usuario-perfil/entities/usuario-perfil.service';
+import { PerfilUsuario } from '@/app/usuarios/enums/perfil-usuario.enum';
 
 /**
  * Quando um caso é criado, é preciso registrar o coordenador como 
@@ -42,10 +43,10 @@ export default class VincularCoordenadorGrupoTrabalhoListener {
       statusMembro: StatusMembroGrupoTrabalhoEnum.ACEITO,
     });
 
-    await this.perfilUsuarioService.criarPerfilUsuario(
+    await this.perfilUsuarioService.criarPerfilUsuarioPorCodigo(
       entity.coordenador.id,
-      5,
-      id
-    )
+      PerfilUsuario.COORDENADOR_DE_CASO,
+      id,
+    );
   }
 }

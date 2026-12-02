@@ -51,4 +51,5 @@ export enum PermissaoEnum {
   CASOS_VISUALIZAR_RELATORIO_FINALIZACAO = 'casos:visualizar-relatorio-finalizacao',
   CASOS_EDITAR_RELATORIO_FINALIZACAO = 'casos:editar-relatorio-finalizacao',
   CASOS_COMENTAR_RELATORIO_FINALIZACAO = 'casos:comentar-relatorio-finalizacao',
+  CASOS_FINALIZAR_CASO = 'casos:finalizar-caso',
 }

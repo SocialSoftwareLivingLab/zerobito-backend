@@ -94,6 +94,7 @@ const perfilPermissoes = {
     PermissaoEnum.CASOS_ALTERAR_MAPA,
     PermissaoEnum.CASOS_VISUALIZAR_RELATORIO_FINALIZACAO,
     PermissaoEnum.CASOS_EDITAR_RELATORIO_FINALIZACAO,
+    PermissaoEnum.CASOS_FINALIZAR_CASO,
   ],
   [PerfilUsuario.MEMBRO_CASO]: [
     PermissaoEnum.CASOS_VISUALIZAR,
