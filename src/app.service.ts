@@ -48,7 +48,15 @@ export default class AppService implements OnApplicationBootstrap {
       this.tarefaStatusSeed
     ];
 
-    runners.forEach((runner) => runner.run());
+    // Em sequência: cada seed pode depender do anterior (ex.: os vínculos
+    // perfil-permissão precisam que as permissões já tenham sido criadas).
+    for (const runner of runners) {
+      try {
+        await runner.run();
+      } catch (erro) {
+        this.logger.error(`Falha no seed ${runner.constructor.name}`, erro);
+      }
+    }
 
     this.logger.log('........ Seed das bases de dados: FINALIZADO ........');
   }

@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { Transactional } from 'typeorm-transactional';
 
 import CasoEntity from '@/app/casos/entities/caso.entity';
 import { StatusCasoEnum } from '@/app/casos/entities/status-caso.enum';
@@ -180,6 +181,40 @@ export class CasoFinalizacaoService {
     await this.relatorioRepository.save(relatorio);
 
     return { message: 'Relatório submetido ao GT com sucesso' };
+  }
+
+  /* =====================================================
+      FINALIZAR CASO (RELATÓRIO EM REVISÃO -> CASO E RELATÓRIO FINALIZADOS)
+  ===================================================== */
+
+  @Transactional()
+  async finalizarCaso(casoId: number) {
+    const caso = await this.casoRepository.findOne({ where: { id: casoId } });
+    if (!caso) throw new NotFoundException('Caso não encontrado');
+
+    if (caso.status !== StatusCasoEnum.EM_FINALIZACAO) {
+      throw new BadRequestException(
+        'Somente casos em finalização podem ser finalizados.',
+      );
+    }
+
+    const relatorio = await this.relatorioRepository.findOne({
+      where: { caso: { id: casoId } },
+    });
+
+    if (relatorio?.status !== StatusRelatorioFinalizacaoEnum.REVISAO) {
+      throw new BadRequestException(
+        'O caso só pode ser finalizado com o relatório em revisão.',
+      );
+    }
+
+    relatorio.status = StatusRelatorioFinalizacaoEnum.FINALIZADO;
+    await this.relatorioRepository.save(relatorio);
+
+    caso.status = StatusCasoEnum.FINALIZADO;
+    await this.casoRepository.save(caso);
+
+    return { message: 'Caso finalizado com sucesso' };
   }
 
   /* =====================================================

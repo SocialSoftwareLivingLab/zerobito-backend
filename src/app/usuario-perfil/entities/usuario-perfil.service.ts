@@ -5,6 +5,7 @@ import { UsuarioEntity } from '@/app/usuarios/usuarios.entity';
 import { PerfilEntity } from '@/app/usuarios/entities/perfil.entity';
 import CasoEntity from '@/app/casos/entities/caso.entity';
 import UsuarioPerfilEntity from './usuario-perfil.entity';
+import { PerfilUsuario } from '@/app/usuarios/enums/perfil-usuario.enum';
 
 @Injectable()
 export class UsuarioPerfilService {
@@ -21,6 +22,24 @@ export class UsuarioPerfilService {
     @InjectRepository(CasoEntity)
     private readonly casoRepository: Repository<CasoEntity>,
   ) {}
+
+  /**
+   * Cria um novo PerfilUsuario a partir do código do perfil. Prefira este ao
+   * criarPerfilUsuario com id fixo: o id de cada perfil varia entre bancos.
+   */
+  async criarPerfilUsuarioPorCodigo(
+    idUsuario: number,
+    codigoPerfil: PerfilUsuario,
+    idCaso?: number,
+  ): Promise<UsuarioPerfilEntity> {
+    const perfil = await this.perfilRepository.findOne({
+      where: { codigo: codigoPerfil },
+    });
+
+    if (!perfil) throw new Error(`Perfil ${codigoPerfil} não encontrado`);
+
+    return this.criarPerfilUsuario(idUsuario, perfil.id, idCaso);
+  }
 
   /**
    * Cria um novo PerfilUsuario, garantindo que o usuário só pode ter

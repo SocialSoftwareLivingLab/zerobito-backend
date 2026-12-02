@@ -64,6 +64,16 @@ export class CasoFinalizacaoController {
   }
 
   /* =====================================================
+      FINALIZAR CASO
+  ===================================================== */
+
+  @Post('finalizar-caso')
+  @PermissaoCaso(PermissaoEnum.CASOS_FINALIZAR_CASO)
+  async finalizarCaso(@Param('idCaso', ParseIntPipe) casoId: number) {
+    return this.finalizacaoService.finalizarCaso(casoId);
+  }
+
+  /* =====================================================
       LISTAR COMENTÁRIOS DO RELATÓRIO
   ===================================================== */
 
